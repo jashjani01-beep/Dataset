@@ -6,7 +6,6 @@ export default defineConfig({
   plugins: [react()],
   base: '/',
   define: {
-    'process.env': {},
     'global': 'window',
   }
 })

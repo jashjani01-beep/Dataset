@@ -47,9 +47,6 @@ const C = {
 };
 const S = { mono:"'IBM Plex Mono', monospace", sans:"'IBM Plex Sans', sans-serif" };
 
-// ─── Jitter utility ───
-const jitter = (v, pct=0.002) => parseFloat((v*(1+(Math.random()-0.5)*pct)).toFixed(v>1000?1:v>10?2:4));
-
 // ─── Seed Data ───
 const mkEquities = () => [
   {sym:'SPX',name:'S&P 500',p:5842.3,c:0.34,v:'3.2B'},
@@ -567,7 +564,6 @@ function AIPanel({ eq, fx, comm, crypto }) {
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(false);
   const [conversation, setConversation] = useState([]);
-  const [history, setHistory] = useState([]);
   const responseRef = useRef(null);
   const inputRef = useRef(null);
 
@@ -640,7 +636,6 @@ ${isRisk ? '\n⚠ RISK MODE: Provide quantitative metrics, formulas, limitations
 
       const updatedConv = [...newConv, { role: 'assistant', content: fullText }];
       setConversation(updatedConv);
-      if (updatedConv.length > 6) setHistory(h => [...h, updatedConv.slice(0, -2)]);
 
     } catch (err) {
       setConversation([...newConv, { role: 'error', content: err.message }]);
@@ -648,7 +643,7 @@ ${isRisk ? '\n⚠ RISK MODE: Provide quantitative metrics, formulas, limitations
     setLoading(false);
   }, [query, conversation, loading, eq, fx, comm, crypto]);
 
-  const clearSession = () => { setConversation([]); setHistory([]); setQuery(''); };
+  const clearSession = () => { setConversation([]); setQuery(''); };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
