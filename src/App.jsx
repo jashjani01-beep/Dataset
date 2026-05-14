@@ -838,8 +838,10 @@ export default function App() {
           return item;
         }
         const d = await resp.json();
-        if (d && d.c) {
-          return { ...item, p: d.c, c: d.dp };
+        if (d && typeof d.c === 'number' && d.c > 0) {
+          const MULTIPLIERS = { 'SPX': 10, 'NDX': 40, 'DJIA': 100, 'RUT': 10 };
+          const mult = MULTIPLIERS[item.sym] || 1;
+          return { ...item, p: d.c * mult, c: typeof d.dp === 'number' ? d.dp : (item.c || 0) };
         }
       } catch (e) {
         console.error(`Failed to fetch ${item.sym}:`, e);
